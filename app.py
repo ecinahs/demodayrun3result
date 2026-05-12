@@ -138,7 +138,7 @@ def fmt_cell(v) -> str:
 
 @st.cache_data
 def load_raw() -> pd.DataFrame:
-    df = pd.read_csv(CSV_PATH)
+    df = pd.read_csv(CSV_PATH, skiprows=5)
 
     def short_name(full: str) -> str:
         s = str(full).strip()
@@ -185,7 +185,7 @@ overall_avg = df.groupby("Team")["_overall"].mean().reindex(TEAM_ORDER)
 # ── Header ────────────────────────────────────────────────────────────────────
 st.title("DataUp Demo Day — Judging Results")
 st.caption(
-    f"14 May 2026  ·  6 teams  ·  7 judges  ·  "
+    f"14 May 2026  ·  6 teams  ·  9 judges  ·  "
     f"18 criteria across 4 award categories  ·  "
     f"**{n_judges} judge(s) selected**"
 )
